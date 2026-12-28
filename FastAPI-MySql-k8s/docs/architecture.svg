@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="760" viewBox="0 0 1440 760" role="img" aria-labelledby="title description">
+  <title id="title">FastAPI and MySQL Todo application architecture</title>
+  <desc id="description">A client reaches a FastAPI deployment through a Kubernetes NodePort service. FastAPI connects through an internal MySQL service to a MySQL deployment backed by persistent storage. Kubernetes Secrets supply database configuration.</desc>
+  <defs>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#152b4b" flood-opacity=".10"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#47729f"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#2864c5"/>
+    </marker>
+    <marker id="arrow-teal" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#13877e"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "Segoe UI", Arial, sans-serif; fill: #19324f; }
+      .title { font-size: 30px; font-weight: 700; letter-spacing: -.3px; }
+      .subtitle { font-size: 15px; fill: #637891; }
+      .cluster-label { font-size: 16px; font-weight: 700; fill: #365779; letter-spacing: .4px; }
+      .card-title { font-size: 17px; font-weight: 700; }
+      .card-copy { font-size: 13px; fill: #5b7088; }
+      .small { font-size: 12px; fill: #607891; }
+      .tiny { font-size: 11px; fill: #617891; }
+      .flow-label { font-size: 12px; font-weight: 600; fill: #426482; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="760" rx="24" fill="#f4f7fb"/>
+  <text x="48" y="58" class="title">Todo API | High-Level Architecture</text>
+  <text x="48" y="87" class="subtitle">FastAPI, MySQL and persistent storage running on a local Kubernetes cluster</text>
+
+  <rect x="286" y="128" width="1110" height="548" rx="22" fill="#eaf1fa" stroke="#a9bfd9" stroke-width="2"/>
+  <rect x="316" y="145" width="168" height="30" rx="15" fill="#d9e6f5"/>
+  <text x="400" y="165" text-anchor="middle" class="cluster-label">MINIKUBE CLUSTER</text>
+  <text x="1348" y="164" text-anchor="end" class="small">Namespace: todo-app</text>
+
+  <g filter="url(#shadow)">
+    <rect x="40" y="327" width="216" height="136" rx="18" fill="#ffffff" stroke="#cfdae7"/>
+    <rect x="40" y="327" width="8" height="136" rx="4" fill="#728ba7"/>
+  </g>
+  <circle cx="80" cy="371" r="18" fill="#edf2f7"/>
+  <path d="M72 371h16M80 363v16" stroke="#526f8e" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="108" y="369" class="card-title">API client</text>
+  <text x="64" y="411" class="card-copy">Browser · Postman</text>
+  <text x="64" y="434" class="card-copy">Swagger UI · HTTP/REST</text>
+
+  <path d="M256 394H325" fill="none" stroke="#47729f" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="290" y="378" text-anchor="middle" class="flow-label">HTTP</text>
+
+  <g filter="url(#shadow)">
+    <rect x="330" y="318" width="190" height="152" rx="17" fill="#ffffff" stroke="#c6d8ee"/>
+    <rect x="330" y="318" width="190" height="42" rx="17" fill="#dceaff"/>
+    <path d="M330 343v17h190v-17" fill="#dceaff"/>
+  </g>
+  <circle cx="358" cy="339" r="11" fill="#2864c5"/>
+  <path d="M353 339h10M358 334v10" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  <text x="378" y="345" class="card-title">NodePort Service</text>
+  <text x="350" y="389" class="card-copy">todo-fastapi-service</text>
+  <text x="350" y="415" class="small">External port: 30080</text>
+  <text x="350" y="441" class="small">Routes traffic to API Pods</text>
+
+  <path d="M520 394H585" fill="none" stroke="#2864c5" stroke-width="3" marker-end="url(#arrow-blue)"/>
+  <text x="552" y="378" text-anchor="middle" class="flow-label">port 8000</text>
+
+  <g filter="url(#shadow)">
+    <rect x="590" y="263" width="270" height="252" rx="18" fill="#ffffff" stroke="#b8cff1"/>
+    <rect x="590" y="263" width="270" height="48" rx="18" fill="#e2edff"/>
+    <path d="M590 293v18h270v-18" fill="#e2edff"/>
+  </g>
+  <rect x="613" y="279" width="18" height="16" rx="3" fill="#2864c5"/>
+  <path d="M617 284h10M617 289h10" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="642" y="296" class="card-title">FastAPI Deployment</text>
+  <text x="615" y="343" class="card-copy">Container: todo-fastapi:1.0</text>
+  <line x1="615" y1="361" x2="835" y2="361" stroke="#e6edf5"/>
+  <text x="615" y="389" class="small">Uvicorn · REST endpoints</text>
+  <text x="615" y="414" class="small">Pydantic validation</text>
+  <text x="615" y="439" class="small">SQLAlchemy ORM</text>
+  <rect x="615" y="459" width="91" height="29" rx="14" fill="#e8f6f3"/>
+  <text x="660" y="478" text-anchor="middle" class="tiny" fill="#13796f">/health</text>
+  <rect x="715" y="459" width="91" height="29" rx="14" fill="#e8f6f3"/>
+  <text x="760" y="478" text-anchor="middle" class="tiny" fill="#13796f">/ready</text>
+
+  <path d="M860 394H910" fill="none" stroke="#13877e" stroke-width="3" marker-end="url(#arrow-teal)"/>
+  <text x="885" y="378" text-anchor="middle" class="flow-label">SQL</text>
+
+  <g filter="url(#shadow)">
+    <rect x="915" y="318" width="195" height="152" rx="17" fill="#ffffff" stroke="#b5e0dc"/>
+    <rect x="915" y="318" width="195" height="42" rx="17" fill="#ddf3f0"/>
+    <path d="M915 343v17h195v-17" fill="#ddf3f0"/>
+  </g>
+  <circle cx="943" cy="339" r="11" fill="#13877e"/>
+  <path d="M938 339h10M943 334v10" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  <text x="963" y="345" class="card-title">MySQL Service</text>
+  <text x="935" y="389" class="card-copy">mysql-service</text>
+  <text x="935" y="415" class="small">ClusterIP · port 3306</text>
+  <text x="935" y="441" class="small">Internal database access</text>
+
+  <path d="M1012 470V497" fill="none" stroke="#13877e" stroke-width="3" marker-end="url(#arrow-teal)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="900" y="503" width="250" height="130" rx="17" fill="#ffffff" stroke="#b5e0dc"/>
+    <rect x="900" y="503" width="250" height="41" rx="17" fill="#e7f6f4"/>
+    <path d="M900 527v17h250v-17" fill="#e7f6f4"/>
+  </g>
+  <ellipse cx="929" cy="524" rx="10" ry="4.5" fill="none" stroke="#13877e" stroke-width="2"/>
+  <path d="M919 524v12c0 2.5 4.5 4.5 10 4.5s10-2 10-4.5v-12M919 530c0 2.5 4.5 4.5 10 4.5s10-2 10-4.5" fill="none" stroke="#13877e" stroke-width="2"/>
+  <text x="950" y="530" class="card-title">MySQL Deployment</text>
+  <text x="925" y="573" class="card-copy">MySQL 8.4 · database tododb</text>
+  <text x="925" y="601" class="small">PersistentVolumeClaim: 1 Gi</text>
+
+  <path d="M1150 569H1174" fill="none" stroke="#13877e" stroke-width="3" marker-end="url(#arrow-teal)"/>
+  <g filter="url(#shadow)">
+    <rect x="1180" y="525" width="184" height="88" rx="16" fill="#ffffff" stroke="#b5e0dc"/>
+  </g>
+  <path d="M1200 548h28l8 8v27h-36z" fill="#e7f6f4" stroke="#13877e" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M1207 568h22M1207 576h22" stroke="#13877e" stroke-width="2" stroke-linecap="round"/>
+  <text x="1244" y="559" class="card-title">PVC</text>
+  <text x="1244" y="582" class="small">Persistent data</text>
+  <text x="1244" y="600" class="tiny">Survives Pod restart</text>
+
+  <g filter="url(#shadow)">
+    <rect x="907" y="190" width="334" height="79" rx="16" fill="#fffaf0" stroke="#ead19a"/>
+  </g>
+  <path d="M932 216l13-6 13 6v12c0 9-6 15-13 18-7-3-13-9-13-18z" fill="#f5e8c8" stroke="#bd8c32" stroke-width="1.5"/>
+  <path d="M940 226l4 4 7-8" fill="none" stroke="#9c7022" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="970" y="219" class="card-title">Kubernetes Secret</text>
+  <text x="970" y="243" class="small">DB_URL · MYSQL_ROOT_PASSWORD</text>
+
+  <path d="M930 269V283H725V263" fill="none" stroke="#bd8c32" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arrow)"/>
+  <path d="M1223 269V485H1128V503" fill="none" stroke="#bd8c32" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arrow)"/>
+  <text x="666" y="246" class="tiny" fill="#8b6b30">configuration injected as environment variables</text>
+
+  <text x="48" y="714" class="small">Request path: Client → NodePort → FastAPI → MySQL Service → MySQL Pod → Persistent storage</text>
+</svg>
